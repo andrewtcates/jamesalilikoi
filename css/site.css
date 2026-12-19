@@ -212,7 +212,7 @@ footer a:hover{color:var(--amber2)}
 .fname{font-family:var(--serif);font-weight:500;font-style:normal;font-size:42px;letter-spacing:.03em;line-height:1}
 .fabout{margin-top:14px;font-family:var(--serif);font-style:italic;font-synthesis:none;font-size:20px;color:rgba(246,235,216,.78);max-width:360px;line-height:1.4}
 .label-lockup{display:flex;align-items:center;gap:14px;margin-top:22px}
-.label-lockup img{width:64px;height:64px}
+.label-lockup img{width:64px;height:64px;object-fit:contain}
 .label-lockup span{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber)}
 .label-lockup b{display:block;margin-top:4px;font-family:var(--serif);font-weight:500;font-size:20px;color:var(--sand)}
 .legal{margin-top:52px;padding-top:22px;border-top:1px solid rgba(246,235,216,.12);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;letter-spacing:.08em;color:rgba(246,235,216,.7)}
@@ -223,7 +223,7 @@ footer a:hover{color:var(--amber2)}
   url('../assets/img/tiki-torch-dusk.jpg') center/cover no-repeat;
   padding:84px 0 72px;overflow:hidden}
 .shop-hero .wrap{position:relative;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
-.shop-hero img.crest{width:108px;height:108px}
+.shop-hero img.crest{width:108px;height:108px;object-fit:contain}
 .shop-hero .kicker{color:var(--amber2)}
 .shop-hero h1{font-family:var(--serif);font-weight:500;font-style:normal;font-synthesis:none;font-size:clamp(48px,7vw,84px);line-height:.95;margin-top:10px}
 .shop-hero p{margin-top:16px;max-width:40rem;font-family:var(--serif);font-size:24px;line-height:1.4;color:rgba(246,235,216,.94)}
