@@ -67,24 +67,51 @@
             <a class="btn ghost" href="https://www.youtube.com/@jamesalilikoimusic">Watch on YouTube</a>
           </div>
           <div class="now">
-            <img src="assets/img/greatest-hits-cover.jpg" srcset="assets/img/greatest-hits-cover-420.webp 420w, assets/img/greatest-hits-cover-840.webp 840w" sizes="64px" alt="Greatest Hits (A Lifetime of Aloha) album cover" width="64" height="64">
+            <img src="assets/img/christmas-cover.jpg" srcset="assets/img/christmas-cover-420.webp 420w, assets/img/christmas-cover-840.webp 840w" sizes="64px" alt="It’s a Lilikoi Christmas album cover" width="64" height="64">
             <div>
-              <small>Featured Album · Greatest Hits</small>
-              <b>12 songs of seaside stages, lagoons and lantern light</b>
+              <small>Featured Album · It’s a Lilikoi Christmas</small>
+              <b>Canoes, cocktails, hukilau torches and a sleigh at the lounge</b>
             </div>
           </div>
         </div>
         <div class="fan" aria-hidden="false">
           <div class="sleeve back">
-            <img src="assets/img/christmas-cover.jpg" srcset="assets/img/christmas-cover-420.webp 420w, assets/img/christmas-cover-840.webp 840w, assets/img/christmas-cover-1280.webp 1280w" sizes="(max-width: 720px) 54vw, 292px" alt="It’s a Lilikoi Christmas album cover" width="1280" height="1280">
+            <img src="assets/img/greatest-hits-cover.jpg" srcset="assets/img/greatest-hits-cover-420.webp 420w, assets/img/greatest-hits-cover-840.webp 840w, assets/img/greatest-hits-cover-1280.webp 1280w" sizes="(max-width: 720px) 54vw, 292px" alt="Greatest Hits (A Lifetime of Aloha) album cover" width="1280" height="1280">
           </div>
           <div class="sleeve front">
-            <img src="assets/img/greatest-hits-cover.jpg" srcset="assets/img/greatest-hits-cover-420.webp 420w, assets/img/greatest-hits-cover-840.webp 840w, assets/img/greatest-hits-cover-1280.webp 1280w" sizes="(max-width: 720px) 72vw, 430px" alt="Greatest Hits (A Lifetime of Aloha) album cover" width="1280" height="1280">
+            <img src="assets/img/christmas-cover.jpg" srcset="assets/img/christmas-cover-420.webp 420w, assets/img/christmas-cover-840.webp 840w, assets/img/christmas-cover-1280.webp 1280w" sizes="(max-width: 720px) 72vw, 430px" alt="It’s a Lilikoi Christmas album cover" width="1280" height="1280">
           </div>
           <div class="seal"><b>OUT NOW · 2026</b></div>
         </div>
       </div>
     </section>
+    <script>
+    (function () {
+      if (Date.now() < Date.parse("2027-01-01T00:00:00-07:00")) return;
+      var nowImg = document.querySelector(".hero .now img");
+      var nowLabel = document.querySelector(".hero .now small");
+      var nowCaption = document.querySelector(".hero .now b");
+      var backImg = document.querySelector(".hero .sleeve.back img");
+      var frontImg = document.querySelector(".hero .sleeve.front img");
+      if (nowImg) {
+        nowImg.src = "assets/img/greatest-hits-cover.jpg";
+        nowImg.srcset = "assets/img/greatest-hits-cover-420.webp 420w, assets/img/greatest-hits-cover-840.webp 840w";
+        nowImg.alt = "Greatest Hits (A Lifetime of Aloha) album cover";
+      }
+      if (nowLabel) nowLabel.textContent = "Featured Album · Greatest Hits";
+      if (nowCaption) nowCaption.textContent = "12 songs of seaside stages, lagoons and lantern light";
+      if (backImg) {
+        backImg.src = "assets/img/christmas-cover.jpg";
+        backImg.srcset = "assets/img/christmas-cover-420.webp 420w, assets/img/christmas-cover-840.webp 840w, assets/img/christmas-cover-1280.webp 1280w";
+        backImg.alt = "It’s a Lilikoi Christmas album cover";
+      }
+      if (frontImg) {
+        frontImg.src = "assets/img/greatest-hits-cover.jpg";
+        frontImg.srcset = "assets/img/greatest-hits-cover-420.webp 420w, assets/img/greatest-hits-cover-840.webp 840w, assets/img/greatest-hits-cover-1280.webp 1280w";
+        frontImg.alt = "Greatest Hits (A Lifetime of Aloha) album cover";
+      }
+    })();
+    </script>
 
     <section class="disco" id="music">
       <div class="wrap">
