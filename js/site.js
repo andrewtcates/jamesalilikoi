@@ -95,6 +95,49 @@
     return "mailto:" + MAILTO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   }
 
+  var capShots = {
+    navy: {
+      src: "assets/merch/tlr-lounge-cap-navy.jpg",
+      srcset: "assets/merch/tlr-lounge-cap-navy-560.webp 560w, assets/merch/tlr-lounge-cap-navy-840.webp 840w, assets/merch/tlr-lounge-cap-navy-1024.webp 1024w",
+      alt: "Washed midnight navy Tiki Lounge Records lounge cap with the woven anthurium crest"
+    },
+    sand: {
+      src: "assets/merch/tlr-lounge-cap-sand.jpg",
+      srcset: "assets/merch/tlr-lounge-cap-sand-560.webp 560w, assets/merch/tlr-lounge-cap-sand-840.webp 840w, assets/merch/tlr-lounge-cap-sand-1024.webp 1024w",
+      alt: "Warm sand Tiki Lounge Records lounge cap with the woven anthurium crest"
+    },
+    teal: {
+      src: "assets/merch/tlr-lounge-cap-teal.jpg",
+      srcset: "assets/merch/tlr-lounge-cap-teal-560.webp 560w, assets/merch/tlr-lounge-cap-teal-840.webp 840w, assets/merch/tlr-lounge-cap-teal-1024.webp 1024w",
+      alt: "Washed lagoon teal Tiki Lounge Records lounge cap with the woven anthurium crest"
+    }
+  };
+
+  document.querySelectorAll("[data-cap-gallery]").forEach(function (gallery) {
+    var image = gallery.querySelector("[data-cap-image]");
+    var buttons = gallery.querySelectorAll("[data-cap]");
+    if (!image || !buttons.length) return;
+
+    function showCap(color) {
+      var shot = capShots[color];
+      if (!shot) return;
+      image.src = shot.src;
+      image.srcset = shot.srcset;
+      image.alt = shot.alt;
+      buttons.forEach(function (button) {
+        var active = button.getAttribute("data-cap") === color;
+        button.classList.toggle("is-active", active);
+        button.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        showCap(button.getAttribute("data-cap"));
+      });
+    });
+  });
+
   document.querySelectorAll(".postcard-form").forEach(function (form) {
     var status = form.querySelector(".status");
     var confirm = form.querySelector(".confirm");
