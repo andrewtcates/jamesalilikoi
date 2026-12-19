@@ -1,16 +1,29 @@
 (function () {
   var toggle = document.querySelector(".nav-toggle");
   var menu = document.querySelector("#site-menu");
+  var MAILTO = "aloha@tikiloungerecords.com";
+
+  function setMenu(open) {
+    if (!toggle || !menu) return;
+    menu.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+
   if (toggle && menu) {
     toggle.addEventListener("click", function () {
-      var open = menu.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      setMenu(!menu.classList.contains("open"));
     });
     menu.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", function () {
-        menu.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
+        setMenu(false);
       });
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && menu.classList.contains("open")) {
+        setMenu(false);
+        toggle.focus();
+      }
     });
   }
 
@@ -39,24 +52,54 @@
         return;
       }
       hint.hidden = false;
-      hint.textContent = "Reserve " + item + " — leave your email and we will write when the first drop opens.";
+      hint.textContent = "Reserve " + item + " — write the lounge and include your email. Nothing is stored on this page.";
     });
+  }
+
+  function focusShopForm() {
+    var form = document.querySelector(".postcard-form");
+    var input = form && form.querySelector('input[type="email"]');
+    if (form) form.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (input) input.focus();
   }
 
   showReserveHint(readReserve());
 
   document.querySelectorAll("[data-reserve]").forEach(function (button) {
-    button.addEventListener("click", function () {
+    button.addEventListener("click", function (event) {
       var item = button.getAttribute("data-reserve") || "";
       writeReserve(item);
       showReserveHint(item);
+      if (button.getAttribute("href") === "#postcards") {
+        event.preventDefault();
+        if (history.replaceState) history.replaceState(null, "", "#postcards");
+        else location.hash = "postcards";
+        focusShopForm();
+      }
     });
   });
+
+  function buildMailto(kind, email, reserved) {
+    var subject;
+    var body;
+    if (reserved) {
+      subject = "Island Shop reservation: " + reserved;
+      body = "Aloha,\n\nPlease reserve " + reserved + " for me when the first drop opens.\n\nMy email: " + email + "\n";
+    } else if (kind === "shop") {
+      subject = "Island Shop notice list";
+      body = "Aloha,\n\nPlease write me when The Island Shop first drop opens.\n\nMy email: " + email + "\n";
+    } else {
+      subject = "Postcard list";
+      body = "Aloha,\n\nPlease add me to the postcard list for James A. Lilikoi.\n\nMy email: " + email + "\n";
+    }
+    return "mailto:" + MAILTO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  }
 
   document.querySelectorAll(".postcard-form").forEach(function (form) {
     var status = form.querySelector(".status");
     var confirm = form.querySelector(".confirm");
     var input = form.querySelector('input[type="email"]');
+    var kind = form.getAttribute("data-mail-kind") || "postcard";
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();
@@ -75,10 +118,11 @@
       form.classList.add("is-sent");
       if (confirm) {
         confirm.textContent = reserved
-          ? "Mahalo. Your reservation for " + reserved + " is noted, and a postcard from the lounge will follow."
-          : "Mahalo. You are on the postcard list, and we will write when there is news from the lounge.";
+          ? "Your mail app should open a reservation note for " + reserved + " to " + MAILTO + ". If it does not, write that address directly and include your email."
+          : "Your mail app should open a note to " + MAILTO + ". If it does not, write that address directly and include your email.";
       }
       writeReserve("");
+      window.location.href = buildMailto(kind, email, reserved);
     });
   });
 })();
