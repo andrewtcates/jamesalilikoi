@@ -152,11 +152,14 @@ ol.tl li span{margin-left:auto;font-family:var(--sans);font-size:13px;color:#5A4
 .shop-tease h2.sec{margin-top:12px}
 .shop-tease .head p{max-width:420px;font-family:var(--serif);font-size:22px;line-height:1.4;color:rgba(246,235,216,.88)}
 .tease-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:stretch}
-.tease-card{background:rgba(27,18,32,.45);border:1px solid rgba(227,162,74,.32);padding:22px;display:flex;flex-direction:column;min-height:100%}
-.tease-card img{width:100%;height:280px;object-fit:contain;object-position:center}
-.tease-card.disc img{width:min(240px,100%);height:240px;margin:20px auto;border-radius:50%;object-fit:contain}
+.tease-card{background:rgba(27,18,32,.45);border:1px solid rgba(227,162,74,.32);padding:22px;display:flex;flex-direction:column;height:100%}
+.tease-stage{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden;background:rgba(18,12,22,.38)}
+.tease-card img{width:100%;height:100%;object-fit:contain;object-position:center}
+.tease-card.disc img,.tease-card.book img{padding:8%;object-fit:contain}
+.tease-card.disc img{border-radius:50%;padding:10%}
+.tease-card.apparel img{object-fit:cover;padding:0}
 .tease-card h3{margin-top:16px;font-family:var(--serif);font-weight:500;font-size:28px}
-.tease-card p{margin-top:8px;font-family:var(--serif);font-size:18px;color:rgba(246,235,216,.82);line-height:1.4}
+.tease-card p{margin-top:8px;font-family:var(--serif);font-size:18px;color:rgba(246,235,216,.82);line-height:1.4;flex:1}
 .shop-tease .cta{margin-top:36px}
 
 /* NEWSLETTER */
@@ -215,18 +218,18 @@ footer a:hover{color:var(--amber2)}
 .boutique .section-head{margin:28px 0 28px}
 .boutique h2{font-family:var(--serif);font-weight:500;font-style:normal;font-size:clamp(32px,4vw,46px);color:var(--ink)}
 .boutique .section-head p{margin-top:8px;max-width:66ch;font-family:var(--serif);font-style:italic;font-synthesis:none;font-size:20px;color:var(--muted)}
-.product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:stretch}
 .product-grid.three{grid-template-columns:repeat(3,1fr)}
-.product{background:#FBF4E6;border:1px solid rgba(90,56,12,.18);box-shadow:0 16px 34px rgba(42,28,18,.08);display:flex;flex-direction:column;min-width:0;max-width:100%}
-.product .stage{min-height:340px;display:flex;align-items:center;justify-content:center;padding:28px;background:
+.product{background:#FBF4E6;border:1px solid rgba(90,56,12,.18);box-shadow:0 16px 34px rgba(42,28,18,.08);display:flex;flex-direction:column;height:100%;min-width:0;max-width:100%}
+.product .stage{height:400px;min-height:400px;display:flex;align-items:center;justify-content:center;padding:28px;background:
   radial-gradient(circle at 50% 30%, #fff8ec 0%, #f0e0c4 70%);position:relative;overflow:hidden}
-.product .stage img.photo{width:100%;height:280px;object-fit:cover}
+.product .stage img.photo{width:100%;height:100%;object-fit:cover}
 .jewel{position:relative;width:min(280px,78%);aspect-ratio:1/1}
 .jewel .case{position:absolute;inset:8% 0 0 10%;background:#1a1210;border:1px solid rgba(255,255,255,.25);box-shadow:12px 16px 28px rgba(42,28,18,.28);transform:rotate(4deg)}
 .jewel .case img{width:100%;height:100%;object-fit:cover}
 .jewel .disc{position:absolute;width:62%;left:-2%;bottom:4%;filter:drop-shadow(0 12px 16px rgba(0,0,0,.35));transform:rotate(-12deg)}
-.book-stand{position:relative;width:min(250px,70%)}
-.book-stand img{width:100%;box-shadow:0 22px 36px rgba(42,28,18,.28)}
+.book-stand{position:relative;width:min(230px,62%);max-height:100%}
+.book-stand img{width:100%;height:auto;max-height:100%;object-fit:contain;box-shadow:0 22px 36px rgba(42,28,18,.28)}
 .book-stand:before{content:"";position:absolute;left:-10px;top:8px;bottom:8px;width:12px;background:linear-gradient(90deg,#8A6230,#E3A24A 45%,#8A6230);box-shadow:inset -1px 0 0 rgba(255,255,255,.25)}
 .product .body{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1;border-top:1px solid rgba(90,56,12,.12)}
 .product .row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
@@ -255,7 +258,7 @@ footer a:hover{color:var(--amber2)}
   .nav nav ul{flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 18px}
   .nav nav li a{display:block;padding:14px 0;border-bottom:1px solid rgba(246,235,216,.08)}
   .nav nav a.lbl{border-left:0;padding-left:0}
-  .hero .wrap,.rel,.rel.flip,.story .wrap,.news .wrap,.shop-tease .head,.coming .ch,.tease-grid,.product-grid,.product-grid.three,.cgrid,.fgrid{grid-template-columns:1fr}
+  .hero .wrap,.rel,.rel.flip,.story .wrap,.news .wrap,.shop-tease .head,.coming .ch,.cgrid,.fgrid{grid-template-columns:1fr}
   .rel.flip .cover{order:0}
   .hero .wrap{min-height:0;padding-top:36px}
   .fan{height:500px;max-width:540px;margin:12px auto 0}
@@ -276,10 +279,10 @@ footer a:hover{color:var(--amber2)}
   .seal b{font-size:11px;letter-spacing:.06em;white-space:normal}
   .hero .now{align-items:flex-start}
   .postcard-form .row{flex-direction:column}
-  .product .stage{min-height:280px}
+  .tease-grid,.product-grid,.product-grid.three{grid-template-columns:1fr}
+  .product .stage{height:360px;min-height:360px;padding:22px}
   .legal{flex-direction:column}
   .shop-hero{background-position:center, 86% 42%}
-  .tease-card img,.tease-card.disc img{height:220px}
 }
 
 @media (max-width: 420px){
