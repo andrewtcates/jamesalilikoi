@@ -164,6 +164,17 @@ ol.tl li span{margin-left:auto;font-family:var(--sans);font-size:13px;color:#5A4
 .tease-card p{margin-top:8px;font-family:var(--serif);font-size:18px;color:rgba(246,235,216,.82);line-height:1.4;flex:1}
 .tease-card .colorways{margin-top:14px}
 .shop-tease .cta{margin-top:36px}
+.tease-grid.towels{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tease-card.towel .tease-stage{aspect-ratio:auto;height:420px;padding:16px;background:
+  linear-gradient(180deg,#c4a06a 0%,#a67c4a 16%,#8d6238 50%,#a67c4a 84%,#c4a06a 100%)}
+.tease-card.towel .towel-mat{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:14px 12px;background:
+  repeating-linear-gradient(0deg,rgba(255,248,236,.1) 0 1px,transparent 1px 3px),
+  linear-gradient(180deg,#f6ebd8,#e8d4b4);box-shadow:inset 0 0 0 1px rgba(90,56,12,.2),0 10px 20px rgba(0,0,0,.22)}
+.tease-card.towel img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;padding:0;box-shadow:0 14px 24px rgba(20,12,16,.35)}
+.tease-card.towel.portrait img{height:100%;width:auto}
+.tease-card.towel.landscape img{width:100%;height:auto}
+.tease-card .checkout-soon{margin-top:12px;align-self:flex-start;display:inline-block;border:1px solid rgba(227,162,74,.7);color:var(--amber2);padding:6px 9px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.tease-next{margin-top:28px;font-family:var(--serif);font-style:italic;font-synthesis:none;font-size:20px;color:rgba(246,235,216,.82)}
 
 /* NEWSLETTER */
 .news{position:relative;background:linear-gradient(120deg,#7A2F2C 0%, #A8493A 45%, #9C4A28 100%);padding:84px 0;overflow:hidden}
@@ -217,12 +228,34 @@ footer a:hover{color:var(--amber2)}
 .shop-hero .kicker{color:var(--amber2)}
 .shop-hero h1{font-family:var(--serif);font-weight:500;font-style:normal;font-synthesis:none;font-size:clamp(48px,7vw,84px);line-height:.95;margin-top:10px}
 .shop-hero p{margin-top:16px;max-width:40rem;font-family:var(--serif);font-size:24px;line-height:1.4;color:rgba(246,235,216,.94)}
-.shop-note{margin-top:18px;display:inline-block;border:1px solid rgba(227,162,74,.7);color:var(--amber2);padding:8px 12px;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.shop-notes{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.shop-note{display:inline-block;border:1px solid rgba(227,162,74,.7);color:var(--amber2);padding:8px 12px;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.shop-note.soon-note{border-color:rgba(246,235,216,.45);color:rgba(246,235,216,.92)}
 
 .boutique{background:#F3E6D0;color:var(--ink);padding:84px 0 40px}
 .boutique .section-head{margin:28px 0 28px}
 .boutique h2{font-family:var(--serif);font-weight:500;font-style:normal;font-size:clamp(32px,4vw,46px);color:var(--ink)}
 .boutique .section-head p{margin-top:8px;max-width:66ch;font-family:var(--serif);font-style:italic;font-synthesis:none;font-size:20px;color:var(--muted)}
+.boutique .collection-head{margin-top:8px}
+.boutique .collection-head .eyebrow{color:#8A5A12;margin-bottom:8px}
+.coming-next{margin:64px 0 8px;padding:36px 0 8px;border-top:1px solid rgba(42,28,18,.18)}
+.coming-next .eyebrow{color:#8A5A12}
+.coming-next h2{margin-top:8px;font-family:var(--serif);font-weight:500;font-style:normal;font-size:clamp(32px,4vw,46px);color:var(--ink)}
+.coming-next p{margin-top:8px;max-width:66ch;font-family:var(--serif);font-style:italic;font-synthesis:none;font-size:20px;color:var(--muted)}
+.product.towel .stage{height:540px;min-height:540px;padding:20px;background:
+  linear-gradient(180deg,#c4a06a 0%,#a67c4a 16%,#8d6238 50%,#a67c4a 84%,#c4a06a 100%)}
+.towel-mat{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:16px 14px;background:
+  repeating-linear-gradient(0deg,rgba(255,248,236,.12) 0 1px,transparent 1px 3px),
+  linear-gradient(180deg,#f7eedc,#ead8b8);box-shadow:inset 0 0 0 1px rgba(90,56,12,.18),0 12px 24px rgba(42,28,18,.16)}
+.product.towel .stage img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 16px 28px rgba(42,28,18,.28)}
+.product.towel.portrait .stage img{height:100%;width:auto}
+.product.towel.landscape .stage img{width:100%;height:auto}
+.product .stocked{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#1F4A32;border:1px solid #3E7A54;padding:6px 8px;white-space:nowrap}
+.towel-sizes{list-style:none;margin-top:14px;border-top:1px solid rgba(90,56,12,.14);border-bottom:1px solid rgba(90,56,12,.14)}
+.towel-sizes li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;font-family:var(--serif);font-size:20px;color:var(--ink)}
+.towel-sizes li + li{border-top:1px solid rgba(90,56,12,.1)}
+.towel-sizes b{font-family:var(--sans);font-weight:500;letter-spacing:.04em}
+.product .checkout-soon{margin-top:12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8A5A12}
 .product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:stretch}
 .product-grid.three{grid-template-columns:repeat(3,1fr)}
 .product{background:#FBF4E6;border:1px solid rgba(90,56,12,.18);box-shadow:0 16px 34px rgba(42,28,18,.08);display:flex;flex-direction:column;height:100%;min-width:0;max-width:100%}
@@ -295,8 +328,11 @@ footer a:hover{color:var(--amber2)}
   .seal b{font-size:11px;letter-spacing:.06em;white-space:normal}
   .hero .now{align-items:flex-start}
   .postcard-form .row{flex-direction:column}
-  .tease-grid,.product-grid,.product-grid.three{grid-template-columns:1fr}
+  .shop-tease .head{flex-direction:column;align-items:flex-start}
+  .tease-grid,.tease-grid.towels,.product-grid,.product-grid.three{grid-template-columns:1fr}
   .product .stage{height:360px;min-height:360px;padding:22px}
+  .product.towel .stage{height:500px;min-height:500px;padding:16px}
+  .tease-card.towel .tease-stage{height:460px}
   .legal{flex-direction:column}
   .shop-hero{background-position:center, 86% 42%}
 }

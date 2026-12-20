@@ -44,7 +44,7 @@
     } catch (err) {}
   }
 
-  function showReserveHint(item) {
+  function showReserveHint(item, kind) {
     document.querySelectorAll(".postcard-form .hint").forEach(function (hint) {
       if (!item) {
         hint.hidden = true;
@@ -52,7 +52,7 @@
         return;
       }
       hint.hidden = false;
-      hint.textContent = "Reserve " + item + " — write the lounge and include your email. Nothing is stored on this page.";
+      hint.textContent = (kind === "notify" ? "Notify me about " : "Reserve ") + item + " — write the lounge and include your email. Nothing is stored on this page.";
     });
   }
 
@@ -63,31 +63,57 @@
     if (input) input.focus();
   }
 
-  showReserveHint(readReserve());
+  var reserveKindKey = "lilikoi-reserve-kind";
 
-  document.querySelectorAll("[data-reserve]").forEach(function (button) {
-    button.addEventListener("click", function (event) {
-      var item = button.getAttribute("data-reserve") || "";
-      writeReserve(item);
-      showReserveHint(item);
-      if (button.getAttribute("href") === "#postcards") {
-        event.preventDefault();
-        if (history.replaceState) history.replaceState(null, "", "#postcards");
-        else location.hash = "postcards";
-        focusShopForm();
-      }
+  function readReserveKind() {
+    try {
+      return sessionStorage.getItem(reserveKindKey) || "reserve";
+    } catch (err) {
+      return "reserve";
+    }
+  }
+
+  function writeReserveKind(value) {
+    try {
+      if (value) sessionStorage.setItem(reserveKindKey, value);
+      else sessionStorage.removeItem(reserveKindKey);
+    } catch (err) {}
+  }
+
+  showReserveHint(readReserve(), readReserveKind());
+
+  function bindShopIntent(selector, attr, kind) {
+    document.querySelectorAll(selector).forEach(function (button) {
+      button.addEventListener("click", function (event) {
+        var item = button.getAttribute(attr) || "";
+        writeReserve(item);
+        writeReserveKind(kind);
+        showReserveHint(item, kind);
+        if (button.getAttribute("href") === "#postcards") {
+          event.preventDefault();
+          if (history.replaceState) history.replaceState(null, "", "#postcards");
+          else location.hash = "postcards";
+          focusShopForm();
+        }
+      });
     });
-  });
+  }
+
+  bindShopIntent("[data-reserve]", "data-reserve", "reserve");
+  bindShopIntent("[data-notify]", "data-notify", "notify");
 
   function buildMailto(kind, email, reserved) {
     var subject;
     var body;
-    if (reserved) {
+    if (reserved && readReserveKind() === "notify") {
+      subject = "Island Shop checkout notice: " + reserved;
+      body = "Aloha,\n\nPlease write me when checkout opens for " + reserved + ".\n\nMy email: " + email + "\n";
+    } else if (reserved) {
       subject = "Island Shop reservation: " + reserved;
-      body = "Aloha,\n\nPlease reserve " + reserved + " for me when the first drop opens.\n\nMy email: " + email + "\n";
+      body = "Aloha,\n\nPlease reserve " + reserved + " for me when coming-next pieces are ready.\n\nMy email: " + email + "\n";
     } else if (kind === "shop") {
       subject = "Island Shop notice list";
-      body = "Aloha,\n\nPlease write me when The Island Shop first drop opens.\n\nMy email: " + email + "\n";
+      body = "Aloha,\n\nPlease write me when Island Shop checkout opens.\n\nMy email: " + email + "\n";
     } else {
       subject = "Postcard list";
       body = "Aloha,\n\nPlease add me to the postcard list for James A. Lilikoi.\n\nMy email: " + email + "\n";
@@ -165,6 +191,7 @@
           : "Your mail app should open a note to " + MAILTO + ". If it does not, write that address directly and include your email.";
       }
       writeReserve("");
+      writeReserveKind("");
       window.location.href = buildMailto(kind, email, reserved);
     });
   });
